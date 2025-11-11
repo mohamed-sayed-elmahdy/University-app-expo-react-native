@@ -1,98 +1,120 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from "react";
+import {
+  Image,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { styles } from "../../styles/global";
+import { Ionicons } from "@expo/vector-icons";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const countries = [
+  { name: "Turkey", key: "tr", flag: require("../../assets/flags/turkey.jpg") },
+  { name: "Portugal", key: "pt", flag: require("../../assets/flags/portugal.jpg") },
+  { name: "Spain", key: "es", flag: require("../../assets/flags/spain.jpg") },
+  { name: "Italy", key: "it", flag: require("../../assets/flags/italy.jpg") },
+  { name: "Italy", key: "it2", flag: require("../../assets/flags/italy.jpg") },
+];
 
-export default function HomeScreen() {
+const universities = [
+  { name: "Koç University", location: "Istanbul, Turkey", key: "tr", image: require("../../assets/universities/turkey.jpg"), evaluation: "4.5" },
+  { name: "Koç University", location: "Istanbul, Turkey", key: "pt", image: require("../../assets/universities/turkey2.jpg"), evaluation: "4.8" },
+  { name: "Koç University", location: "Istanbul, Turkey", key: "es", image: require("../../assets/universities/turkey2.jpg"), evaluation: "4.2" },
+  { name: "Koç University", location: "Istanbul, Turkey", key: "it", image: require("../../assets/universities/turkey.jpg"), evaluation: "5" },
+];
+
+
+export default function Home() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.greetingRow}>
+          <View>
+            <Text style={styles.greeting}>Hello, name 👋🏻</Text>
+            <Text style={styles.subtitle}>Find A Course You Want To Learn</Text>
+          </View>
+        </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        <View style={styles.searchBar}>
+          <Image source={require("../../assets/icons/searchIcon.svg")} style={styles.searchIcon} />
+          <TextInput placeholder="search universities and programs" placeholderTextColor="#637381" style={styles.searchInput} />
+        </View>
+
+        <View style={styles.promoCard}>
+          <View style={styles.promoText}>
+            <View style={styles.promoRow}>
+              <Text style={styles.promoTitle}>University with Various </Text>
+
+              <View style={styles.scholarshipWrapper}>
+                <Text style={styles.promoTitle}>Scholarships</Text>
+
+                <Image
+                  source={require("../../assets/icons/line.png")}
+                  style={styles.scholarshipunderlineSvg}
+                  resizeMode="contain"
+                />
+              </View>
+            </View>
+
+            <Text style={[styles.promoSubtitle, { marginTop: 8 }]}>+500 University</Text>
+
+            <TouchableOpacity style={styles.checkButton}>
+              <Text style={styles.checkButtonText}>Check now ↗</Text>
+            </TouchableOpacity>
+          </View>
+
+          <Image
+            source={require("../../assets/images/student.png")}
+            style={styles.promoImage}
+          />
+        </View>
+
+
+        <View style={styles.countriesListHeader}>
+          <Text style={styles.sectionTitle}>Countries</Text>
+          <Text style={{ color: "#6b7280" }}>See all</Text>
+        </View>
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.countriesList}
+        >
+          {countries.map((c) => (
+            <View key={c.key} style={styles.countryItem}>
+              <Image source={c.flag} style={styles.countryFlag} />
+              <Text style={styles.countryText}>{c.name}</Text>
+            </View>
+          ))}
+        </ScrollView>
+
+        <View style={styles.UniversityMatchesHeader}>
+          <Text style={styles.sectionTitle}>Personalized University Matches</Text>
+        </View>
+
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.matchesRow}>
+          {universities.map((i) => (
+            <View key={i.key} style={styles.matchCard}>
+              <View style={styles.matchImageWrapper}>
+                <Image source={i.image} style={styles.matchImage} />
+              </View>
+
+              <View style={styles.matchBody}>
+                <View>
+                  <Text style={styles.matchTitle}>{i.name}</Text>
+                  <Text style={styles.matchSubtitle}>{i.location}</Text>
+                </View>
+                <View style={styles.matchInfoRight}>
+                  <Text style={styles.matchEvaluation}>{i.evaluation}</Text>
+                   <Ionicons name="star" style={styles.matchIcon} size={20} color="#fbbf24" />
+                </View>
+              </View>
+            </View>
+          ))}
+        </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
